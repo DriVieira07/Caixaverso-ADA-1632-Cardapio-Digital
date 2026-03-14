@@ -1,0 +1,251 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BASE */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f7efe7;
+  color: #222;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* FUNDO DECORATIVO */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 130px;
+  background: linear-gradient(135deg, #2e6be6, #5b8df7);
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1000px;
+  height: 170px;
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.35) 8%, transparent 9%) 0 0 / 130px 130px,
+    radial-gradient(circle, rgba(255,255,255,0.15) 10%, transparent 11%) 40px 30px / 160px 160px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  padding: 40px 20px 20px;
+}
+
+.logo {
+  width: 200px;
+  max-width: 70%;
+  display: block;
+  margin: -55px auto 2px;
+}
+
+.header h1 {
+  font-size: 1.4rem;
+  color: #123c7a;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #444;
+  background: rgba(255, 255, 255, 0.7);
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  margin-top: 5px;
+}
+
+/* MAIN */
+.menu {
+  width: 90%;
+  max-width: 1200px;
+  margin: 30px auto 0;
+}
+
+/* SEÇÕES */
+.menu-section {
+  margin-bottom: 40px;
+}
+
+/* TÍTULOS DAS SEÇÕES */
+.section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.section-title h2 {
+  color: white;
+  font-size: 1.7rem;
+}
+
+.section-title .icon {
+  background: white;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.section-title.orange .icon {
+  background: #ffe8d6;
+  border: 2px solid #ffd4ad;
+}
+
+.section-title.blue .icon {
+  background: #dce8ff;
+  border: 2px solid #c5d7ff;
+}
+
+.section-title.orange {
+  background: linear-gradient(90deg, #ff7a00, #ff9f3f);
+}
+
+.section-title.blue {
+  background: linear-gradient(90deg, #2e6be6, #4f8cff);
+}
+
+/* GRID DOS PRODUTOS */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+/* LAYOUT FRIES E DRINKS */
+.split-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.left-column,
+.right-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* CARD DO PRODUTO */
+.card-produto {
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-height: 100%;
+}
+
+.card-produto:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
+}
+
+.card-produto img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.card-produto h3 {
+  font-size: 1.8rem;
+  color: #123c7a;
+  margin-bottom: 10px;
+}
+
+.card-produto p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.preco {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ff6f00;
+  display: block;
+  margin-top: 8px;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px 20px 40px;
+}
+
+.robot {
+  width: 180px;
+  max-width: 80%;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .split-section {
+    grid-template-columns: 1fr;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .card-produto h3 {
+    font-size: 1.5rem;
+  }
+
+  .preco {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo {
+    width: 220px;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    padding: 8px 14px;
+  }
+
+  .section-title h2 {
+    font-size: 1.3rem;
+  }
+
+  .section-title {
+    padding: 8px 16px;
+  }
+
+  .card-produto {
+    padding: 15px;
+  }
+
+  .card-produto img {
+    height: 180px;
+  }
+}
