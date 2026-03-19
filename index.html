@@ -1,60 +1,182 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CaixaVerso's Food</title>
-    <link rel="stylesheet" href="css/style.css"
-</head>
-<body>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
     <header class="header">
-        <div class="header-top"></div>
-        <img src="assets/images/logo-caixaversos-food1.png" alt="Logo CaixaVerso's Food" class="logo">
+      <div class="header-top"></div>
+      <img
+        src="assets/images/logo-caixaversos-food1.png"
+        alt="Logo CaixaVerso's Food"
+        class="logo"
+      />
 
-        <h1>Universo dos hambúrgueres</h1>
-        <!-- <p class="subtitle">Universo dos hambúrgueres</p> -->
+      <h1>Universo dos hambúrgueres</h1>
+
+      <div class="formBotoes">
+        <button
+          type="submit"
+          id="btnAdicionar"
+          class="btnAdicionar"
+          title="Adicionar Produto"
+        >
+          <i class="fa-solid fa-plus"></i
+          ><span><strong>&nbsp;Adicionar</strong></span>
+        </button>
+
+        <!-- <button
+          type="submit"
+          id="btnEditar"
+          class="btnEditar"
+          title="Editar Produto"
+        >
+          <i class="fa-solid fa-pencil"></i>
+        </button> -->
+
+        <!-- <button
+          type="submit"
+          id="btnExcluir"
+          class="btnExcluir"
+          title="Excluir Produto"
+        >
+          <i class="fa-solid fa-trash-can"></i>
+        </button> -->
+      </div>
     </header>
 
-  <main class="menu">
+    <main class="menu">
+      <section class="menu-section">
+        <div class="titulo-secao">
+          <div class="section-title orange">
+            <span class="icon">🍔</span>
+            <h2>Burgers</h2>
+          </div>
+          <div class="linha-secao"></div>
+        </div>
+        <div id="burgers-container" class="menu-grid"></div>
+      </section>
 
-    <section class="menu-section">
-      <div class="section-title orange">
-        <span class="icon">🍔</span>
-        <h2>Burgers</h2>
-      </div>
-
-      <div id="burgers-container" class="menu-grid"></div>
-      
-    </section>
-
-    <section class="menu-section split-section">
-      <div class="left-column">
-        <div class="section-title orange">
-          <span class="icon">🍟</span>
-          <h2>Fries</h2>
+      <section class="menu-section split-section">
+        <div class="left-column">
+          <div class="titulo-secao">
+            <div class="section-title orange">
+              <span class="icon">🍟</span>
+              <h2>Fries</h2>
+            </div>
+            <div class="linha-secao"></div>
+          </div>
+          <div id="fries-container" class="menu-grid"></div>
         </div>
 
-        <div id="fries-container" class="menu-grid"></div>
-      </div>
-
-      <div class="right-column">
-        <div class="section-title blue">
-          <span class="icon">🥤</span>
-          <h2>Drinks</h2>
+        <div class="right-column">
+          <div class="titulo-secao">
+            <div class="section-title blue">
+              <span class="icon">🥤</span>
+              <h2>Drinks</h2>
+            </div>
+            <div class="linha-secao"></div>
+          </div>
+          <div id="drinks-container" class="menu-grid"></div>
         </div>
-
-        <div id="drinks-container" class="menu-grid"></div>
-      </div>
-    </section>
+      </section>
+    </main>
     <footer class="footer">
-        <img src="assets/images/robot-mascot.png" alt="Robô mascote" class="robot">
+      <img
+        src="assets/images/robot-mascot.png"
+        alt="Robô mascote"
+        class="robot"
+      />
     </footer>
 
-  <script src="js/script.js"></script>
-</body>
-</html>
+    <!-- MODAL ADICIONAR/EDITAR PRODUTOS -->
 
-  </main>
-    
-</body>
+    <div id="modalProduto" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="tituloModal">Adicionar Produto</h2>
+          <button type="button" id="fecharModal" class="btn-fechar">
+            &times;
+          </button>
+        </div>
+
+        <form id="formProduto" class="form-produto">
+          <input type="hidden" id="produtoId" />
+
+          <div class="campo-form">
+            <label for="nomeProduto">Nome</label>
+            <input
+              type="text"
+              id="nomeProduto"
+              placeholder="Ex.: Mega Burger"
+              required
+            />
+          </div>
+
+          <div class="campo-form">
+            <label for="descricaoProduto">Descrição</label>
+            <textarea
+              id="descricaoProduto"
+              rows="3"
+              placeholder="Descreva o produto"
+              required
+            ></textarea>
+          </div>
+
+          <div class="linha-form">
+            <div class="campo-form">
+              <label for="precoProduto">Preço</label>
+              <input
+                type="number"
+                id="precoProduto"
+                step="0.01"
+                min="0"
+                placeholder="Ex.: 49.90"
+                required
+              />
+            </div>
+
+            <div class="campo-form">
+              <label for="categoriaProduto">Categoria</label>
+              <select id="categoriaProduto" required>
+                <option value="">Selecione</option>
+                <option value="burgers">Burgers</option>
+                <option value="fries">Fries</option>
+                <option value="drinks">Drinks</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo-form">
+            <label for="imagemProduto">Imagem</label>
+            <input
+              type="text"
+              id="imagemProduto"
+              placeholder="Ex.: burger-mega.png"
+              required
+            />
+            <small class="hint">A imagem deve estar em assets/images/</small>
+          </div>
+
+          <div class="botoes-form">
+            <button type="button" id="cancelarModal" class="btn-secundario">
+              Cancelar
+            </button>
+            <button type="submit" id="salvarProduto" class="btn-principal">
+              Salvar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
 </html>

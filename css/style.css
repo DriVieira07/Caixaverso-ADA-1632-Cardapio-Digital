@@ -46,14 +46,14 @@ body::after {
 /* HEADER */
 .header {
   text-align: center;
-  padding: 40px 20px 20px;
+  padding: 40px 20px 20px
 }
 
 .logo {
-  width: 200px;
-  max-width: 70%;
+  width: 180px;
+  max-width: 60%;
   display: block;
-  margin: -55px auto 2px;
+  margin: -45px auto 4px;
 }
 
 .header h1 {
@@ -72,6 +72,71 @@ body::after {
   margin-top: 5px;
 }
 
+.formBotoes{
+  display:flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.btnAdicionar{
+    border: none;
+    cursor: pointer;
+    font-weight: 400;
+    font-size: 15px;
+    font-style: strong;
+    padding: 6px 32px;
+    border-radius: 10px;
+    color: #fff;
+    background: linear-gradient(180deg, #4ade80, #056e2c) !important;
+    box-shadow: 0 10px 18px rgba(11, 245, 23, 0.22);
+    transition: transform .06s ease, filter .15s ease;
+
+}
+
+/*.btnEditar {
+    border: none;
+    cursor: pointer;
+    font-weight: 300;
+    font-size:20px;
+    /* border-radius: 10px; 
+    color: #063ed9;
+    background: rgba(255, 255, 255, 0.82);
+    /* background: linear-gradient(180deg, #7270ee, #063ed9); 
+    /* box-shadow: 0 10px 18px rgba(33, 4, 194, 0.22); 
+    /* transition: transform .06s ease, filter .15s ease; 
+    text-align: center;
+      /* ESSENCIAIS pro alinhamento 
+    line-height: 1;
+    padding: 6px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}*/
+
+/*
+.btnExcluir {
+  border: none;
+  font-weight: 300;
+  font-size:20px;
+  /* border-radius: 10px; 
+  color: #D97706;
+  width: 28px;
+  cursor: pointer;
+  object-fit: contain;
+  /* display: block; 
+  background: rgba(255, 255, 255, 0.82);
+  /* background: linear-gradient(180deg, #ecb34f, #D97706); 
+  /* box-shadow: 0 10px 18px rgba(245,158,11,.22);
+  transition: transform .06s ease, filter .15s ease; 
+  line-height: 1;
+  padding: 6px 24px ;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+}*/
+
 /* MAIN */
 .menu {
   width: 90%;
@@ -86,13 +151,27 @@ body::after {
 
 /* TÍTULOS DAS SEÇÕES */
 .section-title {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 12px;
   padding: 10px 22px;
   border-radius: 999px;
   margin-bottom: 20px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.titulo-secao {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.linha-secao {
+  flex: 1;
+  height: 3px;
+  background: #2e6be6;
+  border-radius: 2px;
 }
 
 .section-title h2 {
@@ -132,8 +211,10 @@ body::after {
 /* GRID DOS PRODUTOS */
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /*criar novas colunas automaticamente*/
   gap: 24px;
+  align-items: start; /*organiza da esquerda para direita*/
+  text-align: center;
 }
 
 /* LAYOUT FRIES E DRINKS */
@@ -151,6 +232,7 @@ body::after {
 
 /* CARD DO PRODUTO */
 .card-produto {
+  position: relative;
   background: rgba(255, 255, 255, 0.82);
   border-radius: 24px;
   padding: 18px;
@@ -164,25 +246,25 @@ body::after {
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
 }
 
+
 .card-produto img {
-  width: 100%;
-  height: 220px;
+  width: 200px;
+  height: auto;
   object-fit: contain;
-  display: block;
-  margin-bottom: 15px;
+  margin-bottom: 1px;
 }
 
 .card-produto h3 {
   font-size: 1.8rem;
   color: #123c7a;
-  margin-bottom: 10px;
+  margin-bottom: 1px;
 }
 
 .card-produto p {
   font-size: 1rem;
   color: #555;
   line-height: 1.5;
-  margin-bottom: 12px;
+  margin-bottom: 1px;
 }
 
 .preco {
@@ -191,6 +273,39 @@ body::after {
   color: #ff6f00;
   display: block;
   margin-top: 8px;
+}
+
+.acoes-card {
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  z-index: 2; /* evita conflito com imagem */
+}
+
+.btnEditar,
+.btnExcluir {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnEditar {
+  color: #1d4ed8;
+}
+
+
+.btnExcluir {
+  color: #D97706;
 }
 
 /* FOOTER */
@@ -202,6 +317,187 @@ body::after {
 .robot {
   width: 180px;
   max-width: 80%;
+}
+
+/* MODAL ADICIONAR/EDITAR */
+.hint {
+  font-size: 0.75rem;
+  color: #777;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  z-index: 999;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #fff;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  animation: aparecerModal 0.25s ease;
+}
+
+@keyframes aparecerModal {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  color: #123c7a;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.btn-fechar {
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #666;
+}
+
+.btn-fechar:hover {
+  color: #111;
+}
+
+.form-produto {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.campo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-form label {
+  font-weight: bold;
+  color: #123c7a;
+  font-size: 0.95rem;
+}
+
+.campo-form input,
+.campo-form textarea,
+.campo-form select {
+  width: 100%;
+  border: 1px solid #d9d9d9;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: 0.2s;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.campo-form input:focus,
+.campo-form textarea:focus,
+.campo-form select:focus {
+  border-color: #2e6be6;
+  box-shadow: 0 0 0 3px rgba(46, 107, 230, 0.12);
+}
+
+.campo-form textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.linha-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: #777;
+}
+
+.botoes-form {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.btn-secundario,
+.btn-principal {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-secundario {
+  background: #f1f1f1;
+  color: #444;
+}
+
+.btn-secundario:hover {
+  background: #e4e4e4;
+}
+
+.btn-principal {
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+  color: white;
+}
+
+.btn-principal:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(34, 197, 94, 0.25);
+}
+
+@media (max-width: 600px) {
+  .modal-content {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .linha-form {
+    grid-template-columns: 1fr;
+  }
+
+  .botoes-form {
+    flex-direction: column;
+  }
+
+  .btn-secundario,
+  .btn-principal {
+    width: 100%;
+  }
 }
 
 /* RESPONSIVO */
