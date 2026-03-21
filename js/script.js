@@ -8,15 +8,7 @@ class Produto {
     this.categoria = categoria;
   }
 
-  // formatação de preço
-  formatarPreco() {
-    return this.preco.toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    });
-  }
-
-  // gerar dados do cardápio
+  // GERAR CARD HTML
   gerarHtml() {
     return `
         <div class="card-produto" data-id="${this.id}">
@@ -31,7 +23,7 @@ class Produto {
           <img src="assets/images/${this.imagem}" alt="${this.nome}">
           <h3>${this.nome}</h3>
           <p>${this.descricao}</p>
-          <span class="preco">${this.formatarPreco()}</span>
+          <span class="preco">${this.preco}</span>
         </div>
     `;
   }
@@ -132,48 +124,7 @@ class Cardapio {
       return;
     }
 
-    this.produtos = [
-      // new Produto(
-      //   1,
-      //   "Mega Burger",
-      //   "Pão de brioche, hamburguer de picanha 200gr, alface e tomate, molho especial e cheddar",
-      //   49.9,
-      //   "burger-mega.png",
-      //   "burgers",
-      // ),
-      // new Produto(
-      //   2,
-      //   "Cheese Burger",
-      //   "Pão de brioche, hamburguer 150gr, alface e tomate, queijo prato e molho especial",
-      //   39.9,
-      //   "burger-cheese.png",
-      //   "burgers",
-      // ),
-      // new Produto(
-      //   3,
-      //   "BBQ Burger",
-      //   "Pão de brioche, hamburguer 200gr, bacon, queijo prato alface e tomate e molho BBQ",
-      //   59.9,
-      //   "burger-bbq.png",
-      //   "burgers",
-      // ),
-      // new Produto(
-      //   4,
-      //   "Batata Crocrante",
-      //   "Porção de batata frita crocante com ketchup",
-      //   19.9,
-      //   "fries.png",
-      //   "fries",
-      // ),
-      // new Produto(
-      //    5,
-      //     "Refrigerante",
-      //     "Copo de refrigerante com gelo",
-      //     8.9,
-      //     "drink-soda.png",
-      //     "drinks",
-      // ),
-    ];
+    this.produtos = [];
     this.salvarNoLocalStorage();
     this.renderizar();
   }
@@ -220,7 +171,7 @@ formProduto.addEventListener("submit", (event) => {
   const id = inputId.value;
   const nome = inputNome.value.trim();
   const descricao = inputDescricao.value.trim();
-  const preco = Number(inputPreco.value);
+  const preco = inputPreco.value;
   const categoria = inputCategoria.value;
   const imagem = inputImagem.value.trim();
 
@@ -296,3 +247,21 @@ function abrirModalEditar(id) {
 
   modalProduto.classList.remove("hidden");
 }
+//FORMATAR CAMPO MOEDA
+class FormatadorMoeda {
+  constructor(input) {
+    this.input = input;
+    this.input.addEventListener("input", () => this.formatar());
+  }
+
+  formatar() {
+    let v = this.input.value.replace(/\D/g, ''); // remove não dígitos
+    v = (v / 100).toFixed(2) + ''; // transforma em decimal
+    v = v.replace(".", ","); // troca ponto por vírgula
+    v = v.replace(/(\d)(\d{3})(\d{3})/g, "$1.$2.$3"); // milhar
+    v = v.replace(/(\d)(\d{3})/g, "$1.$2"); // milhar
+    this.input.value = "R$ " + v;
+  }
+}
+const campoValor = document.getElementById("precoProduto");
+new FormatadorMoeda(campoValor);
