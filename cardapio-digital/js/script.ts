@@ -52,9 +52,9 @@ abstract class Produto implements InfoProduto {
     return `
       <div class="card-produto" data-id="${this.id}">
         <div class="acoes-card">
-          <button class="btnEditar" data-id="${this.id}"><i class="fa-solid fa-pencil"></i></button>
-          <button class="btnExcluir" data-id="${this.id}"><i class="fa-solid fa-trash-can"></i></button>
-          <button class="btnVenda" data-id="${this.id}"><i class="fa-solid fa-money-bill-1-wave"></i></button>
+          <button class="btnEditar" title="Editar Produto" data-id="${this.id}"><i class="fa-solid fa-pencil"></i></button>
+          <button class="btnExcluir" title="Excluir Produto" data-id="${this.id}"><i class="fa-solid fa-trash-can"></i></button>
+          <button class="btnVenda" title="Registrar Venda" data-id="${this.id}"><i class="fa-solid fa-money-bill-1-wave"></i></button>
         </div>
         <img src="assets/images/${this.imagem}">
         <h3>${this.nome}</h3>
@@ -330,5 +330,4 @@ document.addEventListener("DOMContentLoaded", () => {
       if (el) el.textContent = "R$ " + Venda.faturamentoTotal.toFixed(2);
     }
   });
-
 });
